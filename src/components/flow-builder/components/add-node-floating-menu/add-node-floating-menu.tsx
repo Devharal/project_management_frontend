@@ -7,7 +7,7 @@ import {
 } from "@/components/ui/popover";
 import NodeList from "./components/node-list";
 import { useShallow } from "zustand/shallow";
-import { BuilderNode, BuilderNodeType } from "../blocks/types";
+import { BuilderNodeType } from "../blocks/types";
 import { AVAILABLE_NODES, NODES_METADATA } from "../blocks";
 
 type AddNodeFloatingMenuProps = Readonly<{
@@ -80,7 +80,6 @@ export default function AddNodeFloatingMenu({
       availableNodes: mapNodesWithMetadata(
         AVAILABLE_NODES.map((node) => node.type)
       ),
-      additionalNodes: mapNodesWithMetadata([BuilderNode.END]),
     };
   }, [incomingNodeMetadetails]);
 
@@ -108,13 +107,6 @@ export default function AddNodeFloatingMenu({
         <div tabIndex={-1} className="w-60 flex flex-col outline-none">
           <NodeList
             nodes={nodesWithMetadata.availableNodes}
-            onNodeAdd={handleOnNodeAdd}
-          />
-
-          <div className="my-0.5 h-px bg-card-foreground/10" />
-
-          <NodeList
-            nodes={nodesWithMetadata.additionalNodes}
             onNodeAdd={handleOnNodeAdd}
           />
         </div>

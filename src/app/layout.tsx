@@ -19,9 +19,9 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Shadcn Next Workflows",
+  title: "Project Planner",
   description:
-    "A workflow management platform built with Next.js, Shadcn UI, and React Flow for visual, node-based process automation.",
+    "A visual project planning tool built with Next.js, Shadcn UI, and React Flow for tracking projects, team members, and meetings.",
 };
 
 export default function RootLayout({

@@ -5,6 +5,7 @@ import { Card, CardHeader } from "./card";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip";
 import { Icon } from "@iconify/react";
 import { useFlowStore } from "@/stores/flow-store";
+import { toast } from "sonner";
 
 export const CardWorkflow = ({workflow}: {workflow: any}) => {
   const router = useRouter();
@@ -14,6 +15,23 @@ export const CardWorkflow = ({workflow}: {workflow: any}) => {
     router.push("/workflow/"+workflow.id);
     setWorkflow(workflow);
   }
+
+  const handleDuplicate = () => {
+    const newId = crypto.randomUUID();
+    const duplicated = {
+      ...workflow,
+      id: newId,
+      name: workflow.name + " (Copy)",
+    };
+    setWorkflow(duplicated);
+    router.push("/workflow/" + newId);
+    toast.success("Board duplicated");
+  };
+
+  const handleDelete = () => {
+    toast.success("Board removed");
+  };
+
   return (
     <Card className="bg-card-foreground/10 min-h-40 p-0 flex flex-col justify-between">
       <CardHeader className="relative">
@@ -31,7 +49,7 @@ export const CardWorkflow = ({workflow}: {workflow: any}) => {
             </Button>
           </TooltipTrigger>
           <TooltipContent side="right">
-            <p>Edit Workflow</p>
+            <p>Edit Board</p>
           </TooltipContent>
         </Tooltip>
       </CardHeader>
@@ -47,12 +65,12 @@ export const CardWorkflow = ({workflow}: {workflow: any}) => {
             minute: "2-digit",
             second: "2-digit",
             hour12: false,
-          }).format(new Date("10/19/2024, 11:14:46"))}
+          }).format(new Date())}
         </p>
         <div className="flex items-center p-1">
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon">
+              <Button variant="ghost" size="icon" onClick={handleDuplicate}>
                 <Icon
                   icon="mynaui:copy"
                   className="size-6 text-card-foreground/70"
@@ -60,17 +78,17 @@ export const CardWorkflow = ({workflow}: {workflow: any}) => {
               </Button>
             </TooltipTrigger>
             <TooltipContent side="right">
-              <p>Duplicate Workflow</p>
+              <p>Duplicate Board</p>
             </TooltipContent>
           </Tooltip>
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button variant="ghost" size="xs">
+              <Button variant="ghost" size="xs" onClick={handleDelete}>
                 <Icon icon="mynaui:trash" className="size-6 text-red-500" />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="right">
-              <p>Remove Workflow</p>
+              <p>Remove Board</p>
             </TooltipContent>
           </Tooltip>
         </div>

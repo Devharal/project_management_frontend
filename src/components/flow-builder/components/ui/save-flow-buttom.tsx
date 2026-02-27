@@ -14,14 +14,14 @@ export const SaveFlowButton = () => {
     if (isValid) {
       const workflow = saveWorkflow();
       console.log(workflow);
-      toast.success("Flow is valid", {
-        description: "You can now proceed to the next step",
+      toast.success("Board saved", {
+        description: "Your project board has been saved successfully",
         dismissible: true,
       });
     } else
-      toast.error("Flow is invalid", {
+      toast.error("Board has issues", {
         description:
-          "Please check if the flow is complete and has no lone nodes",
+          "Some nodes are not connected. Please check your board.",
       });
   });
 
@@ -33,7 +33,7 @@ export const SaveFlowButton = () => {
       size={"sm"}
       className=" flex gap-4"
     >
-      <Icon icon="fluent:save-28-filled" /> Save Flow
+      <Icon icon="fluent:save-28-filled" /> Save Board
     </Button>
   );
 };

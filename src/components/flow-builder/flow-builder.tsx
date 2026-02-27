@@ -22,7 +22,6 @@ import AddNodeFloatingMenu from "./components/add-node-floating-menu/add-node-fl
 import { useFlowStore } from "@/stores/flow-store";
 import { useShallow } from "zustand/shallow";
 import { NODE_TYPES } from "./components/blocks";
-import { BuilderNode } from "./components/blocks/types";
 import { Card } from "../ui/card";
 import { SaveFlowButton } from "./components/ui/save-flow-buttom";
 import { ModeToggle } from "../ui/button-theme-toggle";
@@ -95,17 +94,7 @@ export const FlowBuilder = () => {
 
   const handleNodesChange = useCallback(
     (changes: NodeChange[]) => {
-      const filteredChanges = changes.map(change => {
-        if (change.type === 'select') {
-          const node = nodes.find(n => n.id === change.id);
-          if (node && (node.type === BuilderNode.START || node.type === BuilderNode.END)) {
-            return { ...change, selected: false };
-          }
-        }
-        return change;
-      });
-
-      filteredChanges.forEach((change) => {
+      changes.forEach((change) => {
         if (change.type === "dimensions") {
           const node = getNodes().find((n) => n.id === change.id);
           if (node) {
@@ -117,26 +106,20 @@ export const FlowBuilder = () => {
           handleAutoAdjustNodeAfterNodeMeasured(change.item.id);
         }
       });
-      onNodesChange(filteredChanges);
+      onNodesChange(changes);
     },
     [
       autoAdjustNode,
       getNodes,
       handleAutoAdjustNodeAfterNodeMeasured,
       onNodesChange,
-      nodes,
     ]
   );
 
   const handleDeleteElements = useCallback(() => {
-    const selectedNodes = nodes.filter(
-      (node) => 
-        node.selected && 
-        node.type !== BuilderNode.START && 
-        node.type !== BuilderNode.END
-    );
+    const selectedNodes = nodes.filter((node) => node.selected);
     const selectedEdges = edges.filter((edge) => edge.selected);
-    
+
     selectedNodes.forEach((node) => deleteNode(node));
     selectedEdges.forEach((edge) => deleteEdge(edge));
   }, [nodes, edges, deleteNode, deleteEdge]);

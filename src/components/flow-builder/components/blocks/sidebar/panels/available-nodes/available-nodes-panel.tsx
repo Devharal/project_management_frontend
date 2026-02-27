@@ -23,7 +23,7 @@ export default function AvailableNodesPanel() {
         <div className="mt-4 text-balance font-medium">Available Nodes</div>
 
         <div className="mt-1 w-2/3 text-xs text-light-50/40 font-medium leading-normal">
-          Drag and drop nodes to build your chatbot flow
+          Drag and drop nodes to build your project board
         </div>
       </div>
 

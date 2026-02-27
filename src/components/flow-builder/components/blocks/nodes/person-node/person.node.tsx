@@ -1,14 +1,13 @@
 import { type Node, type NodeProps, Position } from "@xyflow/react";
-import { nanoid } from "nanoid";
 import { isEmpty } from "radash";
-import { memo, useCallback, useMemo, useState } from "react";
+import { memo, useCallback, useId, useMemo } from "react";
 import { BaseNodeData, BuilderNode, RegisterNodeMetadata } from "../../types";
 
 import { getNodeDetail } from "../../utils";
 import { useFlowStore } from "@/stores/flow-store";
 import { useDeleteNode } from "@/hooks/use-delete-node";
 import CustomHandle from "@/components/flow-builder/components/handles/custom-handler";
-import TextMessageNodePropertyPanel from "../../sidebar/panels/node-properties/property-panels/text-message-property-panel";
+import PersonNodePropertyPanel from "../../sidebar/panels/node-properties/property-panels/person-property-panel";
 import { useShallow } from "zustand/shallow";
 import {
   NodeCard,
@@ -18,28 +17,36 @@ import {
   NodeCardHeader,
 } from "@flow-builder-ui/node-card";
 
-const NODE_TYPE = BuilderNode.TEXT_MESSAGE;
+const NODE_TYPE = BuilderNode.PERSON;
 
-export interface TextMessageNodeData extends BaseNodeData {
-  message: string;
+export interface PersonNodeData extends BaseNodeData {
+  name: string;
+  role: string;
+  email: string;
+  department:
+    | "Engineering"
+    | "Design"
+    | "Product"
+    | "Marketing"
+    | "Sales"
+    | "HR"
+    | "Other";
 }
 
-type TextMessageNodeProps = NodeProps<
-  Node<TextMessageNodeData, typeof NODE_TYPE>
->;
+type PersonNodeProps = NodeProps<Node<PersonNodeData, typeof NODE_TYPE>>;
 
-export function TextMessageNode({
+export function PersonNode({
   id,
   isConnectable,
   selected,
   data,
-}: TextMessageNodeProps) {
+}: PersonNodeProps) {
   const meta = useMemo(() => getNodeDetail(NODE_TYPE), []);
 
   const [showNodePropertiesOf] = useFlowStore(
     useShallow((s) => [s.actions.sidebar.showNodePropertiesOf])
   );
-  const [sourceHandleId] = useState<string>(nanoid());
+  const sourceHandleId = useId();
 
   const deleteNode = useDeleteNode();
 
@@ -64,21 +71,31 @@ export function TextMessageNode({
       <NodeCardContent>
         <div className="flex flex-col p-4">
           <div className="text-xs font-medium text-card-foreground">
-            Message Content
+            Team Member
           </div>
 
-          <div className="line-clamp-4 mt-2 text-sm leading-snug">
-            {isEmpty(data.message) ? (
-              <span className="text-card-foreground italic">
-                No message yet...
-              </span>
-            ) : (
-              data.message
-            )}
-          </div>
+          {isEmpty(data.name) ? (
+            <span className="mt-2 text-sm text-card-foreground italic">
+              No name set...
+            </span>
+          ) : (
+            <div className="mt-2 space-y-1">
+              <div className="text-sm font-semibold">{data.name}</div>
+              {data.role && (
+                <div className="text-xs text-card-foreground/70">
+                  {data.role}
+                </div>
+              )}
+              {data.department && (
+                <span className="inline-block mt-1 rounded-full bg-blue-500/10 px-2 py-0.5 text-[10px] font-medium text-blue-500">
+                  {data.department}
+                </span>
+              )}
+            </div>
+          )}
         </div>
 
-        <NodeCardDescription description="This message will be sent to user" />
+        <NodeCardDescription description="A team member assigned to projects" />
 
         <NodeCardFooter nodeId={id} />
       </NodeCardContent>
@@ -99,21 +116,24 @@ export function TextMessageNode({
   );
 }
 
-export const metadata: RegisterNodeMetadata<TextMessageNodeData> = {
+export const metadata: RegisterNodeMetadata<PersonNodeData> = {
   type: NODE_TYPE,
-  node: memo(TextMessageNode),
+  node: memo(PersonNode),
   detail: {
-    icon: "mynaui:message-solid",
-    title: "Text Message",
-    description:
-      "Send a text message to the user using different messaging platforms like WhatsApp, Messenger, etc.",
+    icon: "mynaui:user-solid",
+    title: "Person",
+    description: "A team member with role, email, and department info.",
+    gradientColor: "blue",
   },
   connection: {
     inputs: 1,
     outputs: 1,
   },
   defaultData: {
-    message: "",
+    name: "",
+    role: "",
+    email: "",
+    department: "Engineering",
   },
-  propertyPanel: TextMessageNodePropertyPanel,
+  propertyPanel: PersonNodePropertyPanel,
 };

@@ -4,7 +4,6 @@ import { produce } from "immer";
 import { useMemo } from "react";
 import { useNodeList } from "./hooks/use-node-list";
 import SidebarPanelWrapper from "../../components/sidebar-panel-wrapper";
-import { BuilderNode } from "../../../types";
 import SidebarPanelHeading from "../../components/sidebar-panel-heading";
 import { NodeListItem } from "./components/node-list-item";
 import { NodePropertyPanel } from "./components/node-propery-panel";
@@ -37,7 +36,7 @@ export function NodePropertiesPanel() {
 
     setSelectedNode({
       id,
-      type: nodeList.find((n) => n.id === id)?.type as BuilderNode,
+      type: nodeList.find((n) => n.id === id)?.type as string,
     });
   };
 
@@ -56,11 +55,7 @@ export function NodePropertiesPanel() {
           {nodeList.map((node) => (
             <NodeListItem
               key={node.id}
-              id={
-                node.type === BuilderNode.START || node.type === BuilderNode.END
-                  ? undefined
-                  : node.id
-              }
+              id={node.id}
               title={node.detail.title}
               icon={node.detail.icon}
               selected={selectedNode?.id === node.id}

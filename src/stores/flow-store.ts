@@ -1,5 +1,5 @@
 import { BuilderNodeType } from "@/components/flow-builder/components/blocks/types";
-import { nanoid } from "nanoid";
+const nanoid = () => crypto.randomUUID();
 import {
   addEdge,
   applyEdgeChanges,
@@ -11,7 +11,6 @@ import {
   NodeChange,
 } from "@xyflow/react";
 import { create } from "zustand";
-import { Tag } from "@/types/tag";
 import { produce } from "immer";
 
 interface State {
@@ -61,19 +60,12 @@ interface Actions {
             node: { id: string; type: BuilderNodeType } | undefined | null
           ) => void;
         };
-        tags: {
-          setTags: (tags: Tag[]) => void;
-          createTag: (tag: Tag) => void;
-          deleteTag: (tag: Tag) => void;
-          updateTag: (tag: Tag, newTag: Tag) => void;
-        };
       };
     };
   };
 }
 
 export interface IFlowState {
-  tags: Tag[];
   workflow: {
     id: string;
     name: string;
@@ -81,31 +73,7 @@ export interface IFlowState {
   actions: Actions["actions"];
 }
 
-const TAGS = [
-  {
-    value: "marketing",
-    label: "Marketing",
-    color: "#ef4444",
-  },
-  {
-    value: "support",
-    label: "Support",
-    color: "#ef4444",
-  },
-  {
-    value: "lead",
-    label: "Lead",
-    color: "#eab308",
-  },
-  {
-    value: "new",
-    label: "New",
-    color: "#22c55e",
-  },
-] satisfies Tag[];
-
 export const useFlowStore = create<IFlowState>()((set, get) => ({
-  tags: TAGS,
   workflow: {
     id: nanoid(),
     name: "",
@@ -179,21 +147,6 @@ export const useFlowStore = create<IFlowState>()((set, get) => ({
                   },
                 },
               },
-            })),
-        },
-        tags: {
-          setTags: (tags: Tag[]) => set({ tags }),
-          createTag: (tag: Tag) =>
-            set((state) => ({
-              tags: [...state.tags, tag],
-            })),
-          updateTag: (tag: Tag, newTag: Tag) =>
-            set((state) => ({
-              tags: state.tags.map((f) => (f.value === tag.value ? newTag : f)),
-            })),
-          deleteTag: (tag: Tag) =>
-            set((state) => ({
-              tags: state.tags.filter((f) => f.value !== tag.value),
             })),
         },
       },

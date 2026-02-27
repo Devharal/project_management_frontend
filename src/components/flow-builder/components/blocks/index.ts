@@ -1,17 +1,19 @@
-import { metadata as StartNodeMetadata } from "./nodes/start.node";
-import { metadata as EndNodeMetadata } from "./nodes/end.node";
-import { metadata as TextMessageNodeMetadata } from "./nodes/text-message-node/text-message.node";
-import { metadata as TagsNodeMetadata } from "./nodes/tags-node/tags.node";
-import { metadata as MenuNodeMetadata } from "./nodes/menu-node/menu.node";
+import { metadata as PersonNodeMetadata } from "./nodes/person-node/person.node";
+import { metadata as ProjectNodeMetadata } from "./nodes/project-node/project.node";
+import { metadata as MeetingNodeMetadata } from "./nodes/meeting-node/meeting.node";
+import { metadata as UpdateNodeMetadata } from "./nodes/update-node/update.node";
+import { metadata as TechDevNodeMetadata } from "./nodes/tech-dev-node/tech-dev.node";
+import { metadata as IssueNodeMetadata } from "./nodes/issue-node/issue.node";
 
 import { BuilderNodeType, RegisterNodeMetadata } from "./types";
 
 export const NODES: RegisterNodeMetadata[] = [
-  StartNodeMetadata,
-  EndNodeMetadata,
-  TextMessageNodeMetadata,
-  TagsNodeMetadata,
-  MenuNodeMetadata,
+  PersonNodeMetadata,
+  ProjectNodeMetadata,
+  MeetingNodeMetadata,
+  UpdateNodeMetadata,
+  TechDevNodeMetadata,
+  IssueNodeMetadata,
 ];
 
 export const NODE_TYPES = NODES.reduce((acc, { type, node }) => {

@@ -1,7 +1,7 @@
 "use client";
 import { useAddNodeOnEdgeDropStore } from "@/stores/add-node-on-edge-drop-state";
 import { type FinalConnectionState, useReactFlow } from "@xyflow/react";
-import { nanoid } from "nanoid";
+const nanoid = () => crypto.randomUUID();
 import { useCallback, useRef } from "react";
 import { useInsertNode } from "./use-insert-node";
 import { useShallow } from "zustand/shallow";

@@ -1,12 +1,12 @@
 import type { ComponentType } from "react";
 
 export enum BuilderNode {
-  START = "start",
-  END = "end",
-  TEXT_MESSAGE = "text-message",
-  CONDITIONAL_PATH = "conditional-path",
-  TAGS = "tags",
-  MENU = "menu",
+  PERSON = "person",
+  PROJECT = "project",
+  MEETING = "meeting",
+  UPDATE = "update",
+  TECH_DEV = "tech-dev",
+  ISSUE = "issue",
 }
 
 export const HeaderGradientColors = {

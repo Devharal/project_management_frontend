@@ -9,23 +9,30 @@ import { getWorkflows } from "@/services/get-workflows";
 
 import { Icon } from "@iconify/react/dist/iconify.js";
 import { useQuery } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
 
 export default function Home() {
+  const router = useRouter();
   const { isPending, data } = useQuery({
     queryKey: ["workflows"],
     queryFn: () => getWorkflows(),
   });
+
+  const handleCreateBoard = () => {
+    const newId = crypto.randomUUID();
+    router.push("/workflow/" + newId);
+  };
 
   return (
     <main className="h-full w-full ">
       <Card className=" h-14 border-0 from-primary/40 p-2 to-transparent rounded-none bg-gradient-to-r w-full  items-center flex justify-between border-b border-card-foreground/10">
         <div className="inline-flex items-center gap-2">
           <Icon
-            icon="hugeicons:workflow-square-03"
+            icon="mynaui:grid"
             className="size-6 text-card-foreground"
           />
           <h1 className="text-card-foreground font-bold">
-            Shadn Next Workflows
+            Project Planner
           </h1>
         </div>
 
@@ -34,18 +41,19 @@ export default function Home() {
       <div className="p-4">
         <div className="inline-flex w-full justify-between items-center gap-2">
           <h1 className="text-xl font-bold">
-            ( {data?.length ?? 0} ) Workflows
+            ( {data?.length ?? 0} ) Boards
           </h1>
           <Button
             variant="default"
             size="default"
             className="text-primary-foreground font-bold"
+            onClick={handleCreateBoard}
           >
             <Icon
               icon="mynaui:plus"
               className="size-6 text-primary-foreground"
             />
-            Create Workflow
+            Create Board
           </Button>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 2xl:grid-cols-4 gap-4 mt-4 ">

@@ -5,240 +5,84 @@ export const getWorkflows = async (): Promise<IFlowState["workflow"][]> => {
   return [
     {
       id: "1",
-      name: "Initial Workflow",
+      name: "My Project Board",
       edges: [
         {
-          id: "27Uqm_guQgYOw81_ibdSu",
-          source: "rFM8ixvItA-i-bXblxZ_M",
-          target: "nESW80juDe8b5bB_tbmSc",
+          id: "e1",
+          source: "person-1",
+          target: "project-1",
           type: "deletable",
         },
         {
-          id: "aiMB_q-I713SLcttfM6PS",
-          source: "nESW80juDe8b5bB_tbmSc",
-          target: "5zne5FShP-jUCF1s7823h",
+          id: "e2",
+          source: "person-1",
+          target: "project-2",
           type: "deletable",
         },
         {
-          id: "gqnkF2AYRxqf8QUiZHuyr",
-          source: "5zne5FShP-jUCF1s7823h",
-          target: "8p15_Y66luCEbFS_J7vcO",
-          type: "deletable",
-        },
-        {
-          id: "AKIsmctF2xPTVcEGZgwBn",
-          source: "8p15_Y66luCEbFS_J7vcO",
-          target: "DtJ7scXmGEA101ommJOKc",
-          type: "deletable",
-        },
-        {
-          id: "wEgmkVqjI5s2VH32FIMvX",
-          source: "nESW80juDe8b5bB_tbmSc",
-          target: "9BP0qBxoQ70DKRq8gC1GX",
-          type: "deletable",
-        },
-        {
-          id: "VY2MoIexgvwqn-h8NU2Rp",
-          source: "9BP0qBxoQ70DKRq8gC1GX",
-          target: "F1zbrjG2vqeDEFElu1478",
-          type: "deletable",
-        },
-        {
-          id: "nCaxSFN8ZGR_o23Y6M7PA",
-          source: "F1zbrjG2vqeDEFElu1478",
-          target: "DtJ7scXmGEA101ommJOKc",
-          type: "deletable",
-        },
-        {
-          id: "K9n9h4MV4dpHMbrTstf48",
-          source: "nESW80juDe8b5bB_tbmSc",
-          target: "Z-jW1DqKIqpw1SDVMnkra",
-          type: "deletable",
-        },
-        {
-          id: "bnm75BAIbdRkozdO7sE3I",
-          source: "Z-jW1DqKIqpw1SDVMnkra",
-          target: "ORKuDH3QHalm-h0zs8zd_",
-          type: "deletable",
-        },
-        {
-          id: "SJVanPsTtjJSaTJ4_mJQK",
-          source: "ORKuDH3QHalm-h0zs8zd_",
-          target: "DtJ7scXmGEA101ommJOKc",
+          id: "e3",
+          source: "project-1",
+          target: "meeting-1",
           type: "deletable",
         },
       ],
       nodes: [
         {
-          id: "rFM8ixvItA-i-bXblxZ_M",
-          type: "start",
-          position: {
-            x: 0,
-            y: 267,
-          },
-          deletable: false,
+          id: "person-1",
+          type: "person",
+          position: { x: 0, y: 100 },
           data: {
-            label: "Start",
-            deletable: false,
+            name: "Alice Johnson",
+            role: "Tech Lead",
+            email: "alice@example.com",
+            department: "Engineering",
           },
-
-          measured: {
-            width: 96,
-            height: 42,
-          },
+          measured: { width: 288, height: 220 },
         },
         {
-          id: "DtJ7scXmGEA101ommJOKc",
-          type: "end",
-          position: {
-            x: 1440,
-            y: 272,
-          },
-          deletable: false,
+          id: "project-1",
+          type: "project",
+          position: { x: 400, y: 0 },
           data: {
-            label: "End",
-            deletable: true,
+            projectName: "Project Alpha",
+            description: "Main product redesign",
+            status: "In Progress",
+            priority: "High",
+            startDate: "2026-01-15",
+            endDate: "2026-06-30",
+            progress: 45,
           },
-          measured: {
-            width: 90,
-            height: 42,
-          },
+          measured: { width: 288, height: 280 },
         },
         {
-          id: "5zne5FShP-jUCF1s7823h",
-          type: "tags",
-          position: {
-            x: 592,
-            y: -42,
-          },
-          deletable: false,
+          id: "project-2",
+          type: "project",
+          position: { x: 400, y: 300 },
           data: {
-            tags: ["marketing", "lead"],
+            projectName: "Project Beta",
+            description: "API migration",
+            status: "Not Started",
+            priority: "Medium",
+            startDate: "2026-03-01",
+            endDate: "2026-09-01",
+            progress: 0,
           },
-
-          measured: {
-            width: 288,
-            height: 186,
-          },
+          measured: { width: 288, height: 280 },
         },
         {
-          id: "nESW80juDe8b5bB_tbmSc",
-          type: "menu",
-          position: {
-            x: 192,
-            y: 96,
-          },
-          deletable: false,
+          id: "meeting-1",
+          type: "meeting",
+          position: { x: 800, y: 0 },
           data: {
-            options: [
-              {
-                id: "VDzoZ8Zy7ziN7Lk7-oCyr",
-                option: {
-                  id: 0,
-                  value: "Marketing",
-                },
-              },
-              {
-                id: "oSWr4M-TyKs9xBYAFd1_R",
-                option: {
-                  id: 1,
-                  value: "Lead",
-                },
-              },
-              {
-                id: "loCnMZeGPetaibXqZGyhp",
-                option: {
-                  id: 2,
-                  value: "Support",
-                },
-              },
-            ],
-            question: "Please select an option:",
+            title: "Sprint Planning",
+            date: "2026-03-01",
+            time: "10:00",
+            location: "Room A",
+            agenda: "Review backlog, assign tasks",
+            minutes: "",
+            status: "Scheduled",
           },
-          measured: {
-            width: 288,
-            height: 348,
-          },
-        },
-        {
-          id: "8p15_Y66luCEbFS_J7vcO",
-          type: "text-message",
-          position: {
-            x: 992,
-            y: 0,
-          },
-          deletable: false,
-          data: {
-            message: "You choose Marketing.",
-          },
-          measured: {
-            width: 288,
-            height: 199,
-          },
-        },
-        {
-          id: "9BP0qBxoQ70DKRq8gC1GX",
-          type: "tags",
-          position: {
-            x: 592,
-            y: 208,
-          },
-          deletable: false,
-          data: {
-            tags: ["lead"],
-          },
-          measured: {
-            width: 288,
-            height: 186,
-          },
-        },
-        {
-          id: "F1zbrjG2vqeDEFElu1478",
-          type: "text-message",
-          position: {
-            x: 1024,
-            y: 304,
-          },
-          deletable: false,
-          data: {
-            message: "You choose Lead.",
-          },
-          measured: {
-            width: 288,
-            height: 179,
-          },
-        },
-        {
-          id: "Z-jW1DqKIqpw1SDVMnkra",
-          type: "tags",
-          position: {
-            x: 592,
-            y: 432,
-          },
-          deletable: false,
-          data: {
-            tags: ["support"],
-          },
-          measured: {
-            width: 288,
-            height: 186,
-          },
-        },
-        {
-          id: "ORKuDH3QHalm-h0zs8zd_",
-          type: "text-message",
-          position: {
-            x: 1040,
-            y: 528,
-          },
-          deletable: false,
-          data: {
-            message: "You choose Support.",
-          },
-          measured: {
-            width: 288,
-            height: 179,
-          },
+          measured: { width: 288, height: 220 },
         },
       ],
       sidebar: {

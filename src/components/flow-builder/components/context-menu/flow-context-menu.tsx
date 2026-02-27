@@ -1,7 +1,7 @@
 import { AVAILABLE_NODES } from "../blocks";
 import { useInsertNode } from "@/hooks/use-insert-node";
 import { useCallback, useEffect, useState, useRef } from "react";
-import { BuilderNode, BuilderNodeType } from "../blocks/types";
+import { BuilderNodeType } from "../blocks/types";
 import { Icon } from "@iconify/react";
 import { useReactFlow, useViewport, Node } from "@xyflow/react";
 import { useFlowStore } from "@/stores/flow-store";
@@ -24,14 +24,14 @@ export function FlowContextMenu({ children }: FlowContextMenuProps) {
   const viewport = useViewport();
   const [deleteNode, deleteEdge, showNodeProperties] = useFlowStore(
     useShallow((s) => [
-      s.actions.nodes.deleteNode, 
+      s.actions.nodes.deleteNode,
       s.actions.edges.deleteEdge,
       s.actions.sidebar.showNodePropertiesOf
     ])
   );
-  
+
   const [copiedNode, setCopiedNode] = useState<Node | null>(null);
-  const [contextMenuType, setContextMenuType] = useState<'canvas' | 'node' | 'end-node'>('canvas');
+  const [contextMenuType, setContextMenuType] = useState<'canvas' | 'node'>('canvas');
   const [selectedNode, setSelectedNode] = useState<Node | null>(null);
   const [menuPosition, setMenuPosition] = useState<MenuPosition | null>(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -41,7 +41,7 @@ export function FlowContextMenu({ children }: FlowContextMenuProps) {
   const handleAddNode = useCallback(
     (type: BuilderNodeType) => {
       if (!menuPosition) return;
-      
+
       const rect = document.querySelector('.react-flow')?.getBoundingClientRect();
       if (rect) {
         const position = {
@@ -56,18 +56,11 @@ export function FlowContextMenu({ children }: FlowContextMenuProps) {
   );
 
   const getSelectedNodes = useCallback(() => {
-    return getNodes().filter(
-      (node) => 
-        node.selected && 
-        node.type !== BuilderNode.START && 
-        node.type !== BuilderNode.END
-    );
+    return getNodes().filter((node) => node.selected);
   }, [getNodes]);
 
   const handleDeleteSelected = useCallback(() => {
-    if (contextMenuType === 'end-node' && selectedNode) {
-      deleteNode(selectedNode);
-    } else if (contextMenuType === 'node' && selectedNode) {
+    if (contextMenuType === 'node' && selectedNode) {
       deleteNode(selectedNode);
     } else {
       const selectedNodes = getSelectedNodes();
@@ -80,10 +73,7 @@ export function FlowContextMenu({ children }: FlowContextMenuProps) {
 
   const handleSelectAll = useCallback(() => {
     setNodes((nodes) =>
-      nodes.map((node) => ({
-        ...node,
-        selected: node.type !== BuilderNode.START && node.type !== BuilderNode.END
-      }))
+      nodes.map((node) => ({ ...node, selected: true }))
     );
     setEdges((edges) =>
       edges.map((edge) => ({ ...edge, selected: true }))
@@ -118,17 +108,17 @@ export function FlowContextMenu({ children }: FlowContextMenuProps) {
 
   const findFreePosition = useCallback((baseNode: Node) => {
     const nodes = getNodes();
-    const nodeSize = { width: 300, height: 150 }; // Approximate node size
-    const padding = 20; // Space between nodes
+    const nodeSize = { width: 300, height: 150 };
+    const padding = 20;
     const positions = [
-      { x: 1, y: 0 },  // right
-      { x: 0, y: 1 },  // bottom
-      { x: 1, y: 1 },  // bottom-right
-      { x: -1, y: 0 }, // left
-      { x: 0, y: -1 }, // top
-      { x: -1, y: -1 }, // top-left
-      { x: 1, y: -1 }, // top-right
-      { x: -1, y: 1 }, // bottom-left
+      { x: 1, y: 0 },
+      { x: 0, y: 1 },
+      { x: 1, y: 1 },
+      { x: -1, y: 0 },
+      { x: 0, y: -1 },
+      { x: -1, y: -1 },
+      { x: 1, y: -1 },
+      { x: -1, y: 1 },
     ];
 
     for (const pos of positions) {
@@ -137,7 +127,6 @@ export function FlowContextMenu({ children }: FlowContextMenuProps) {
         y: baseNode.position.y + pos.y * (nodeSize.height + padding)
       };
 
-      // Check if this position overlaps with any existing node
       const hasOverlap = nodes.some(node => {
         if (node.id === baseNode.id) return false;
         const dx = Math.abs(node.position.x - candidatePosition.x);
@@ -150,7 +139,6 @@ export function FlowContextMenu({ children }: FlowContextMenuProps) {
       }
     }
 
-    // If all positions are taken, return a position with offset
     return {
       x: baseNode.position.x + (nodeSize.width + padding),
       y: baseNode.position.y + (nodeSize.height + padding)
@@ -170,26 +158,18 @@ export function FlowContextMenu({ children }: FlowContextMenuProps) {
     event.preventDefault();
     const target = event.target as HTMLElement;
     const nodeElement = target.closest('.react-flow__node');
-    
+
     if (nodeElement) {
       const nodeId = nodeElement.getAttribute('data-id');
       const node = getNodes().find(n => n.id === nodeId);
-      if (node?.type === BuilderNode.END) {
-        setContextMenuType('end-node');
-        setSelectedNode(node);
-      } else if (node?.type !== BuilderNode.START) {
-        setNodes((nodes) =>
-          nodes.map((n) => ({
-            ...n,
-            selected: n.id === nodeId
-          }))
-        );
-        setContextMenuType('node');
-        setSelectedNode(node || null);
-      } else {
-        setContextMenuType('canvas');
-        setSelectedNode(null);
-      }
+      setNodes((nodes) =>
+        nodes.map((n) => ({
+          ...n,
+          selected: n.id === nodeId
+        }))
+      );
+      setContextMenuType('node');
+      setSelectedNode(node || null);
     } else {
       setContextMenuType('canvas');
       setSelectedNode(null);
@@ -204,7 +184,7 @@ export function FlowContextMenu({ children }: FlowContextMenuProps) {
       const target = event.target as HTMLElement;
       const isContextMenu = target.closest('.flow-context-menu');
       const isNodeSubmenu = target.closest('.node-submenu');
-      
+
       if (!isContextMenu && !isNodeSubmenu) {
         setIsMenuOpen(false);
         setShowNodeSubmenu(false);
@@ -219,10 +199,10 @@ export function FlowContextMenu({ children }: FlowContextMenuProps) {
       if (event.key === 'Delete') {
         handleDeleteSelected();
       }
-      
+
       if (event.key === 'a' && (event.ctrlKey || event.metaKey)) {
         event.preventDefault();
-        if (getNodes().length > 2) {
+        if (getNodes().length > 0) {
           handleSelectAll();
         }
       }
@@ -278,13 +258,13 @@ export function FlowContextMenu({ children }: FlowContextMenuProps) {
   }, []);
 
   const selectedCount = getSelectedNodes().length;
-  const canSelectAll = getNodes().length > 2;
+  const canSelectAll = getNodes().length > 0;
 
   const handleShowNodeProperties = useCallback(() => {
     if (selectedNode) {
-      showNodeProperties({ 
-        id: selectedNode.id, 
-        type: selectedNode.type as BuilderNodeType 
+      showNodeProperties({
+        id: selectedNode.id,
+        type: selectedNode.type as BuilderNodeType
       });
       setIsMenuOpen(false);
     }
@@ -292,14 +272,14 @@ export function FlowContextMenu({ children }: FlowContextMenuProps) {
 
   return (
     <>
-      <div 
+      <div
         className="flex h-full w-full"
         onContextMenu={handleContextMenu}
       >
         {children}
       </div>
       {isMenuOpen && menuPosition && (
-        <div 
+        <div
           className={cn(
             "flow-context-menu fixed z-50 min-w-[220px] rounded-md border bg-popover p-1 text-popover-foreground shadow-md outline-none",
             "animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95"
@@ -325,7 +305,7 @@ export function FlowContextMenu({ children }: FlowContextMenuProps) {
                   <Icon icon="lucide:chevron-right" className="ml-auto h-4 w-4" />
                 </button>
                 {showNodeSubmenu && (
-                  <div 
+                  <div
                     className={cn(
                       "node-submenu absolute left-full top-0 ml-0.5 min-w-[180px] rounded-md border bg-popover p-1",
                       "animate-in fade-in-0 zoom-in-95"
@@ -393,20 +373,6 @@ export function FlowContextMenu({ children }: FlowContextMenuProps) {
                 </>
               )}
             </div>
-          ) : contextMenuType === 'end-node' ? (
-            <div className="space-y-1">
-              <button
-                className={cn(
-                  "relative flex w-full cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none text-red-600",
-                  "hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
-                )}
-                onClick={handleDeleteSelected}
-              >
-                <Icon icon="mynaui:trash" className="mr-2 h-4 w-4" />
-                Delete End Node
-                <span className="ml-auto text-xs text-muted-foreground">Del</span>
-              </button>
-            </div>
           ) : (
             <div className="space-y-1">
               <button
@@ -464,4 +430,4 @@ export function FlowContextMenu({ children }: FlowContextMenuProps) {
       )}
     </>
   );
-} 
+}

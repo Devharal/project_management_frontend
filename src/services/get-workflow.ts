@@ -1,244 +1,212 @@
 import type { IFlowState } from "@/stores/flow-store";
 
+const MOCK_BOARD_IDS = ["1"];
+
 export const getWorkflow = async (
   id: string
 ): Promise<IFlowState["workflow"]> => {
   // TODO: Get data from API
+
+  // Return empty board for new/unknown IDs
+  if (!MOCK_BOARD_IDS.includes(id)) {
+    return {
+      id,
+      name: "New Board",
+      edges: [],
+      nodes: [],
+      sidebar: {
+        active: "available-nodes",
+        panels: {
+          nodeProperties: {
+            selectedNode: null,
+          },
+        },
+      },
+    };
+  }
+
   return {
     id: "1",
-    name: "Initial Workflow",
+    name: "My Project Board",
     edges: [
       {
-        id: "27Uqm_guQgYOw81_ibdSu",
-        source: "rFM8ixvItA-i-bXblxZ_M",
-        target: "nESW80juDe8b5bB_tbmSc",
+        id: "e1",
+        source: "person-1",
+        target: "project-1",
         type: "deletable",
       },
       {
-        id: "aiMB_q-I713SLcttfM6PS",
-        source: "nESW80juDe8b5bB_tbmSc",
-        target: "5zne5FShP-jUCF1s7823h",
+        id: "e2",
+        source: "person-1",
+        target: "project-2",
         type: "deletable",
       },
       {
-        id: "gqnkF2AYRxqf8QUiZHuyr",
-        source: "5zne5FShP-jUCF1s7823h",
-        target: "8p15_Y66luCEbFS_J7vcO",
+        id: "e3",
+        source: "person-2",
+        target: "project-2",
         type: "deletable",
       },
       {
-        id: "AKIsmctF2xPTVcEGZgwBn",
-        source: "8p15_Y66luCEbFS_J7vcO",
-        target: "DtJ7scXmGEA101ommJOKc",
+        id: "e4",
+        source: "person-2",
+        target: "project-3",
         type: "deletable",
       },
       {
-        id: "wEgmkVqjI5s2VH32FIMvX",
-        source: "nESW80juDe8b5bB_tbmSc",
-        target: "9BP0qBxoQ70DKRq8gC1GX",
+        id: "e5",
+        source: "project-1",
+        target: "meeting-1",
         type: "deletable",
       },
       {
-        id: "VY2MoIexgvwqn-h8NU2Rp",
-        source: "9BP0qBxoQ70DKRq8gC1GX",
-        target: "F1zbrjG2vqeDEFElu1478",
-        type: "deletable",
-      },
-      {
-        id: "nCaxSFN8ZGR_o23Y6M7PA",
-        source: "F1zbrjG2vqeDEFElu1478",
-        target: "DtJ7scXmGEA101ommJOKc",
-        type: "deletable",
-      },
-      {
-        id: "K9n9h4MV4dpHMbrTstf48",
-        source: "nESW80juDe8b5bB_tbmSc",
-        target: "Z-jW1DqKIqpw1SDVMnkra",
-        type: "deletable",
-      },
-      {
-        id: "bnm75BAIbdRkozdO7sE3I",
-        source: "Z-jW1DqKIqpw1SDVMnkra",
-        target: "ORKuDH3QHalm-h0zs8zd_",
-        type: "deletable",
-      },
-      {
-        id: "SJVanPsTtjJSaTJ4_mJQK",
-        source: "ORKuDH3QHalm-h0zs8zd_",
-        target: "DtJ7scXmGEA101ommJOKc",
+        id: "e6",
+        source: "project-2",
+        target: "meeting-2",
         type: "deletable",
       },
     ],
     nodes: [
       {
-        id: "rFM8ixvItA-i-bXblxZ_M",
-        type: "start",
+        id: "person-1",
+        type: "person",
         position: {
           x: 0,
-          y: 267,
-        },
-        deletable: false,
-        data: {
-          label: "Start",
-          deletable: false,
-        },
-
-        measured: {
-          width: 96,
-          height: 42,
-        },
-      },
-      {
-        id: "DtJ7scXmGEA101ommJOKc",
-        type: "end",
-        position: {
-          x: 1440,
-          y: 272,
-        },
-        deletable: false,
-        data: {
-          label: "End",
-          deletable: true,
-        },
-        measured: {
-          width: 90,
-          height: 42,
-        },
-      },
-      {
-        id: "5zne5FShP-jUCF1s7823h",
-        type: "tags",
-        position: {
-          x: 592,
-          y: -42,
-        },
-        deletable: false,
-        data: {
-          tags: ["marketing", "lead"],
-        },
-
-        measured: {
-          width: 288,
-          height: 186,
-        },
-      },
-      {
-        id: "nESW80juDe8b5bB_tbmSc",
-        type: "menu",
-        position: {
-          x: 192,
-          y: 96,
-        },
-        deletable: false,
-        data: {
-          options: [
-            {
-              id: "VDzoZ8Zy7ziN7Lk7-oCyr",
-              option: {
-                id: 0,
-                value: "Marketing",
-              },
-            },
-            {
-              id: "oSWr4M-TyKs9xBYAFd1_R",
-              option: {
-                id: 1,
-                value: "Lead",
-              },
-            },
-            {
-              id: "loCnMZeGPetaibXqZGyhp",
-              option: {
-                id: 2,
-                value: "Support",
-              },
-            },
-          ],
-          question: "Please select an option:",
-        },
-        measured: {
-          width: 288,
-          height: 348,
-        },
-      },
-      {
-        id: "8p15_Y66luCEbFS_J7vcO",
-        type: "text-message",
-        position: {
-          x: 992,
           y: 0,
         },
-        deletable: false,
         data: {
-          message: "You choose Marketing.",
+          name: "Alice Johnson",
+          role: "Tech Lead",
+          email: "alice@example.com",
+          department: "Engineering",
         },
         measured: {
           width: 288,
-          height: 199,
+          height: 220,
         },
       },
       {
-        id: "9BP0qBxoQ70DKRq8gC1GX",
-        type: "tags",
+        id: "person-2",
+        type: "person",
         position: {
-          x: 592,
-          y: 208,
+          x: 0,
+          y: 300,
         },
-        deletable: false,
         data: {
-          tags: ["lead"],
+          name: "Bob Smith",
+          role: "Product Manager",
+          email: "bob@example.com",
+          department: "Product",
         },
         measured: {
           width: 288,
-          height: 186,
+          height: 220,
         },
       },
       {
-        id: "F1zbrjG2vqeDEFElu1478",
-        type: "text-message",
+        id: "project-1",
+        type: "project",
         position: {
-          x: 1024,
-          y: 304,
+          x: 400,
+          y: -50,
         },
-        deletable: false,
         data: {
-          message: "You choose Lead.",
+          projectName: "Project Alpha",
+          description: "Main product redesign with new UI components",
+          status: "In Progress",
+          priority: "High",
+          startDate: "2026-01-15",
+          endDate: "2026-06-30",
+          progress: 45,
         },
         measured: {
           width: 288,
-          height: 179,
+          height: 280,
         },
       },
       {
-        id: "Z-jW1DqKIqpw1SDVMnkra",
-        type: "tags",
+        id: "project-2",
+        type: "project",
         position: {
-          x: 592,
-          y: 432,
+          x: 400,
+          y: 250,
         },
-        deletable: false,
         data: {
-          tags: ["support"],
+          projectName: "Project Beta",
+          description: "API migration to v2",
+          status: "Not Started",
+          priority: "Medium",
+          startDate: "2026-03-01",
+          endDate: "2026-09-01",
+          progress: 0,
         },
         measured: {
           width: 288,
-          height: 186,
+          height: 280,
         },
       },
       {
-        id: "ORKuDH3QHalm-h0zs8zd_",
-        type: "text-message",
+        id: "project-3",
+        type: "project",
         position: {
-          x: 1040,
-          y: 528,
+          x: 400,
+          y: 550,
         },
-        deletable: false,
         data: {
-          message: "You choose Support.",
+          projectName: "Project Gamma",
+          description: "Infrastructure monitoring dashboard",
+          status: "In Progress",
+          priority: "Critical",
+          startDate: "2026-02-01",
+          endDate: "2026-05-15",
+          progress: 70,
         },
         measured: {
           width: 288,
-          height: 179,
+          height: 280,
+        },
+      },
+      {
+        id: "meeting-1",
+        type: "meeting",
+        position: {
+          x: 800,
+          y: -50,
+        },
+        data: {
+          title: "Sprint Planning - Alpha",
+          date: "2026-03-01",
+          time: "10:00",
+          location: "Conference Room A",
+          agenda: "Review backlog, assign sprint tasks, discuss blockers",
+          minutes: "",
+          status: "Scheduled",
+        },
+        measured: {
+          width: 288,
+          height: 220,
+        },
+      },
+      {
+        id: "meeting-2",
+        type: "meeting",
+        position: {
+          x: 800,
+          y: 250,
+        },
+        data: {
+          title: "Beta Kickoff",
+          date: "2026-03-05",
+          time: "14:00",
+          location: "Zoom",
+          agenda: "Project scope review, timeline, team assignments",
+          minutes:
+            "Agreed on 6-month timeline. Bob to lead. Alice provides tech guidance.",
+          status: "Completed",
+        },
+        measured: {
+          width: 288,
+          height: 220,
         },
       },
     ],

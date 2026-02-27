@@ -1,52 +1,8 @@
 import {
-  BuilderNode,
-  BuilderNodeType,
-} from "@/components/flow-builder/components/blocks/types";
-import {
-  type Edge,
-  type Node,
   getConnectedEdges,
   useReactFlow,
 } from "@xyflow/react";
 import { useCallback, useState } from "react";
-
-function findEdges(node: Node, connectedEdges: Edge[]) {
-  const outgoingEdges = connectedEdges.filter(
-    (edge) => edge.source === node.id
-  );
-  const incomingEdges = connectedEdges.filter(
-    (edge) => edge.target === node.id
-  );
-  return { outgoingEdges, incomingEdges };
-}
-
-function checkFlowTerminalNode(
-  outgoingEdges: Edge[],
-  incomingEdges: Edge[],
-  type: string
-) {
-  switch (type) {
-    case BuilderNode.START:
-      return outgoingEdges.length >= 1;
-    case BuilderNode.END:
-      return incomingEdges.length >= 1;
-    default:
-      return false;
-  }
-}
-
-function checkLoneNode(
-  outgoingEdges: Edge[],
-  incomingEdges: Edge[],
-  type: string
-) {
-  switch (type) {
-    case BuilderNode.START:
-      return outgoingEdges.length === 0;
-    default:
-      return incomingEdges.length === 0;
-  }
-}
 
 export function useFlowValidator(
   onValidate?: (isValid: boolean) => void
@@ -63,41 +19,17 @@ export function useFlowValidator(
     const edges = getEdges();
     const connectedEdges = getConnectedEdges(nodes, edges);
 
-    let isStartConnected = false;
-    let isEndConnected = false;
-    const nodesWithEmptyTarget: Node[] = [];
+    // Check for lone nodes (nodes with no connections at all)
+    const loneNodes = nodes.filter((node) => {
+      const nodeEdges = connectedEdges.filter(
+        (e) => e.source === node.id || e.target === node.id
+      );
+      return nodeEdges.length === 0;
+    });
 
-    for (const node of nodes) {
-      const { outgoingEdges, incomingEdges } = findEdges(node, connectedEdges);
+    const isValid = nodes.length === 0 || loneNodes.length === 0;
 
-      if (node.type === BuilderNode.START)
-        isStartConnected = checkFlowTerminalNode(
-          outgoingEdges,
-          incomingEdges,
-          BuilderNode.START
-        );
-      else if (node.type === BuilderNode.END)
-        isEndConnected = checkFlowTerminalNode(
-          outgoingEdges,
-          incomingEdges,
-          BuilderNode.END
-        );
-
-      if (
-        checkLoneNode(
-          outgoingEdges,
-          incomingEdges,
-          node.type as BuilderNodeType
-        )
-      )
-        nodesWithEmptyTarget.push(node);
-    }
-
-    const hasAnyLoneNode = nodesWithEmptyTarget.length > 0;
-    const isFlowComplete =
-      isStartConnected && isEndConnected && !hasAnyLoneNode;
-
-    onValidate?.(isFlowComplete);
+    onValidate?.(isValid);
 
     setIsValidating(false);
   }, [getNodes, getEdges, onValidate]);
