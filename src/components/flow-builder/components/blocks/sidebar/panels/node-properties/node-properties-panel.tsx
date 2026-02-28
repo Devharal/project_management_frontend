@@ -9,6 +9,7 @@ import { NodeListItem } from "./components/node-list-item";
 import { NodePropertyPanel } from "./components/node-propery-panel";
 import IntroductionPropertyPanel from "./property-panels/introduction-property-panel";
 import { HeaderWithIcon } from "@/components/flow-builder/components/ui/header-with-icon";
+import { BuilderNodeType } from "@/components/flow-builder/components/blocks/types";
 
 export function NodePropertiesPanel() {
   const selectedNode = useFlowStore(
@@ -36,7 +37,7 @@ export function NodePropertiesPanel() {
 
     setSelectedNode({
       id,
-      type: nodeList.find((n) => n.id === id)?.type as string,
+      type: nodeList.find((n) => n.id === id)?.type as BuilderNodeType,
     });
   };
 
