@@ -5,7 +5,7 @@ import {
 import { useCallback, useState } from "react";
 
 export function useFlowValidator(
-  onValidate?: (isValid: boolean) => void
+  onValidate?: (isValid: boolean) => void | Promise<void>
 ): [boolean, () => void] {
   const [isValidating, setIsValidating] = useState(false);
   const { getNodes, getEdges } = useReactFlow();

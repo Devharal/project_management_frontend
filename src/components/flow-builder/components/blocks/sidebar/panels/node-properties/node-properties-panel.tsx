@@ -1,4 +1,5 @@
 import { useFlowStore } from "@/stores/flow-store";
+import { BuilderNodeType } from "@/components/flow-builder/components/blocks/types";
 import { useNodes, useReactFlow } from "@xyflow/react";
 import { produce } from "immer";
 import { useMemo } from "react";
@@ -9,7 +10,6 @@ import { NodeListItem } from "./components/node-list-item";
 import { NodePropertyPanel } from "./components/node-propery-panel";
 import IntroductionPropertyPanel from "./property-panels/introduction-property-panel";
 import { HeaderWithIcon } from "@/components/flow-builder/components/ui/header-with-icon";
-import { BuilderNodeType } from "@/components/flow-builder/components/blocks/types";
 
 export function NodePropertiesPanel() {
   const selectedNode = useFlowStore(

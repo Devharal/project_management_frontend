@@ -5,31 +5,34 @@ import { Card, CardHeader } from "./card";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip";
 import { Icon } from "@iconify/react";
 import { useFlowStore } from "@/stores/flow-store";
+import { deleteWorkflow } from "@/services/delete-workflow";
 import { toast } from "sonner";
+import { useQueryClient } from "@tanstack/react-query";
+import type { WorkflowSummary } from "@/services/get-workflows";
 
-export const CardWorkflow = ({workflow}: {workflow: any}) => {
+export const CardWorkflow = ({ workflow }: { workflow: WorkflowSummary }) => {
   const router = useRouter();
-  const setWorkflow = useFlowStore(s => s.actions.setWorkflow)
+  const queryClient = useQueryClient();
+  const setWorkflow = useFlowStore((s) => s.actions.setWorkflow);
 
   const handleOnEdit = () => {
-    router.push("/workflow/"+workflow.id);
-    setWorkflow(workflow);
-  }
+    router.push("/workflow/" + workflow.id);
+  };
 
   const handleDuplicate = () => {
     const newId = crypto.randomUUID();
-    const duplicated = {
-      ...workflow,
-      id: newId,
-      name: workflow.name + " (Copy)",
-    };
-    setWorkflow(duplicated);
     router.push("/workflow/" + newId);
-    toast.success("Board duplicated");
+    toast.success("Opening new board — save after editing to keep it");
   };
 
-  const handleDelete = () => {
-    toast.success("Board removed");
+  const handleDelete = async () => {
+    try {
+      await deleteWorkflow(workflow.id);
+      queryClient.invalidateQueries({ queryKey: ["workflows"] });
+      toast.success("Board removed");
+    } catch (err: unknown) {
+      toast.error(err instanceof Error ? err.message : "Could not remove board");
+    }
   };
 
   return (
@@ -57,15 +60,16 @@ export const CardWorkflow = ({workflow}: {workflow: any}) => {
       <div className="inline-flex  justify-between items-center gap-2 border-t border-card-foreground/10 w-full">
         <p className="text-card-foreground/60 text-xs p-2">
           Updated:{" "}
-          {new Intl.DateTimeFormat("en-US", {
-            year: "numeric",
-            month: "2-digit",
-            day: "2-digit",
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit",
-            hour12: false,
-          }).format(new Date())}
+          {workflow.updatedAt
+            ? new Intl.DateTimeFormat("en-US", {
+                year: "numeric",
+                month: "2-digit",
+                day: "2-digit",
+                hour: "2-digit",
+                minute: "2-digit",
+                hour12: false,
+              }).format(new Date(workflow.updatedAt))
+            : "—"}
         </p>
         <div className="flex items-center p-1">
           <Tooltip>

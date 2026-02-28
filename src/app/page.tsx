@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/card";
 import { CardWorkflow } from "@/components/ui/card-workflow";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getWorkflows } from "@/services/get-workflows";
+import { useAuthStore } from "@/stores/auth-store";
 
 import { Icon } from "@iconify/react/dist/iconify.js";
 import { useQuery } from "@tanstack/react-query";
@@ -13,6 +14,7 @@ import { useRouter } from "next/navigation";
 
 export default function Home() {
   const router = useRouter();
+  const { user, actions } = useAuthStore();
   const { isPending, data } = useQuery({
     queryKey: ["workflows"],
     queryFn: () => getWorkflows(),
@@ -21,6 +23,11 @@ export default function Home() {
   const handleCreateBoard = () => {
     const newId = crypto.randomUUID();
     router.push("/workflow/" + newId);
+  };
+
+  const handleLogout = () => {
+    actions.logout();
+    router.push("/login");
   };
 
   return (
@@ -36,7 +43,22 @@ export default function Home() {
           </h1>
         </div>
 
-        <ModeToggle />
+        <div className="inline-flex items-center gap-2">
+          {user && (
+            <span className="text-card-foreground/60 text-sm hidden sm:block">
+              {user.name}
+            </span>
+          )}
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={handleLogout}
+            title="Sign out"
+          >
+            <Icon icon="mynaui:logout" className="size-5 text-card-foreground" />
+          </Button>
+          <ModeToggle />
+        </div>
       </Card>
       <div className="p-4">
         <div className="inline-flex w-full justify-between items-center gap-2">

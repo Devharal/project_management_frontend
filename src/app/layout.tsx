@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClientProvider } from "@/providers/query-client-provider";
+import { AuthProvider } from "@/providers/auth-provider";
 
 
 const geistSans = localFont({
@@ -42,9 +43,11 @@ export default function RootLayout({
         >
           <Toaster richColors position="bottom-center" duration={2000} />
           <TooltipProvider delayDuration={200}>
-          <QueryClientProvider >
-          {children}
-          </QueryClientProvider>
+            <QueryClientProvider>
+              <AuthProvider>
+                {children}
+              </AuthProvider>
+            </QueryClientProvider>
           </TooltipProvider>
         </ThemeProvider>
       </body>
